@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>LLM Deployed App</title>
+</head>
+<body>
+  <h1>LLM Deployment Demo</h1>
+  <div id="instructions">Brief: You are given two attachments: execute.py and data.xlsx.
+
+- Commit execute.py after fixing the non-trivial error in it.
+- Ensure it runs on Python 3.11+ with Pandas 2.3.
+- Convert data.xlsx to data.csv and commit it.
+- Add a GitHub Actions push workflow at .github/workflows/ci.yml that:
+  - Runs ruff and shows its results in the CI log
+  - Runs: python execute.py > result.json
+  - Publishes result.json via GitHub Pages
+- Do not commit result.json; it must be generated in CI.</div>
+
+  <!-- Example: display image from ?url=... -->
+  <div>
+    <img id="target-img" alt="target" style="max-width: 400px;" />
+  </div>
+
+  <div id="solved">Solved: <span id="solved-text">[Not solved]</span></div>
+
+  <script>
+    function qs(param) {
+      const url = new URL(location.href);
+      return url.searchParams.get(param);
+    }
+    const u = qs('url');
+    if(u) {
+      document.getElementById('target-img').src = u;
+    } else {
+      // If sample attachment exists, load it
+      const samples = ["data.xlsx", "execute.py"];
+      if(samples.length>0) {
+        document.getElementById('target-img').src = samples[0];
+      }
+    }
+  </script>
+</body>
+</html>
